@@ -153,7 +153,7 @@
   .reveal.from-top .r{transform:translateY(-28px)}
   .reveal.in .r{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 120ms)}
   .reveal.in .r.soft{filter:blur(0)}
-  .reveal.in .t-item.blur.r{opacity:.75}
+  .reveal.in .t-item.r{transition-delay:calc(var(--i,0) * 70ms)}
   .t-heart.r{transform:scale(.3);
     transition:top 1.2s ease, opacity .8s ease, transform .9s cubic-bezier(.34,1.56,.64,1)}
   .reveal.from-top .t-heart.r{transform:scale(.3)}
@@ -177,7 +177,7 @@
     content:'';position:absolute;left:5px;top:var(--c,.825rem);bottom:14px;width:1px;
     background:repeating-linear-gradient(var(--rose-soft) 0 4px,transparent 4px 9px);
   }
-  .t-item{position:relative;padding-left:46px;margin-bottom:34px}
+  .t-item{position:relative;padding-left:46px;margin-bottom:24px}
   .t-item:last-child{margin-bottom:0}
   .t-item::before{
     content:'';position:absolute;left:0;top:calc(var(--c,.825rem) - 5.5px);width:11px;height:11px;border-radius:50%;
@@ -371,12 +371,21 @@
       <svg class="t-heart" id="t-heart" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
       </svg>
-      <div class="t-item" data-time="16:00"><span class="t-time">16:00</span><span class="t-label">Ceremonia zaślubin</span></div>
-      <div class="t-item blur" aria-hidden="true" data-time="16:00"><span class="t-time">16:00</span><span class="t-label">Życzenia i toast</span></div>
-      <div class="t-item blur" aria-hidden="true" data-time="17:00"><span class="t-time">17:00</span><span class="t-label">Uroczysty obiad</span></div>
-      <div class="t-item blur" aria-hidden="true" data-time="20:00"><span class="t-time">20:00</span><span class="t-label">Pierwszy taniec</span></div>
-      <div class="t-item blur" aria-hidden="true" data-time="22:00"><span class="t-time">22:00</span><span class="t-label">Tort weselny</span></div>
-      <div class="t-soon" id="t-soon"><span style="white-space:nowrap;padding:40px 70px;background:radial-gradient(closest-side,#fefdfc 30%,rgba(253,252,249,.88) 60%,rgba(251,249,245,0) 100%)">Szczegóły już wkrótce</span></div>
+      <div class="t-item" data-time="8:00"><span class="t-time">8:00</span><span class="t-label">Make-up &amp; hair</span></div>
+      <div class="t-item" data-time="12:00"><span class="t-time">12:00</span><span class="t-label">Przyjazd foto i&nbsp;video</span></div>
+      <div class="t-item" data-time="12:15"><span class="t-time">12:15</span><span class="t-label">Sesja Pana Młodego</span></div>
+      <div class="t-item" data-time="13:00"><span class="t-time">13:00</span><span class="t-label">Sesja Panny Młodej</span></div>
+      <div class="t-item" data-time="14:30"><span class="t-time">14:30</span><span class="t-label">First look</span></div>
+      <div class="t-item" data-time="15:00"><span class="t-time">15:00</span><span class="t-label">Zdjęcia rodzinne</span></div>
+      <div class="t-item" data-time="15:30"><span class="t-time">15:30</span><span class="t-label">Chill &amp; touch-up</span></div>
+      <div class="t-item" data-time="16:00"><span class="t-time">16:00</span><span class="t-label">Ceremonia</span></div>
+      <div class="t-item" data-time="16:30"><span class="t-time">16:30</span><span class="t-label">Koktajl i&nbsp;życzenia</span></div>
+      <div class="t-item" data-time="18:00"><span class="t-time">18:00</span><span class="t-label">Obiad</span></div>
+      <div class="t-item" data-time="20:00"><span class="t-time">20:00</span><span class="t-label">Pierwszy taniec</span></div>
+      <div class="t-item" data-time="21:30"><span class="t-time">21:30</span><span class="t-label">Gorące danie</span></div>
+      <div class="t-item" data-time="22:20"><span class="t-time">22:20</span><span class="t-label">Tort</span></div>
+      <div class="t-item" data-time="00:00"><span class="t-time">00:00</span><span class="t-label">Oczepiny</span></div>
+      <div class="t-item" data-time="01:30"><span class="t-time">01:30</span><span class="t-label">Gorące danie</span></div>
     </div>
   </section>
 
@@ -591,7 +600,7 @@
     const timeline = document.getElementById('timeline');
     const heart = document.getElementById('t-heart');
     const items = [...timeline.querySelectorAll('.t-item:not(.blur)')];
-    const times = items.map(el => { const [h,m] = el.dataset.time.split(':').map(Number); return h*60+m; });
+    const times = items.map(el => { const [h,m] = el.dataset.time.split(':').map(Number); return (h < 6 ? h + 24 : h)*60+m; });  // 00:00 i 01:30 to już noc po weselu
     const HEART = 22;
     const OPTICAL = 1; // serce ma „ciężar” w górnej części – 1 px w dół, żeby optycznie siedziało na środku cyfr
     // środek faktycznie narysowanych cyfr „16:00” (czcionka ma cyfry nautyczne, więc środek linii ≠ środek cyfr)
@@ -609,7 +618,7 @@
 
     function minutesNow(){
       const test = new URLSearchParams(location.search).get('godzina');
-      if (test && /^\d{1,2}:\d{2}$/.test(test)){ const [h,m] = test.split(':').map(Number); return h*60+m; }
+      if (test && /^\d{1,2}:\d{2}$/.test(test)){ const [h,m] = test.split(':').map(Number); return (h < 6 ? h + 24 : h)*60+m; }
       const d = nowPL();
       if (d < dayStart) return -Infinity;
       if (d >= dayEnd)  return Infinity;
