@@ -2,10 +2,10 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Paulina & Mateusz · 10 kwietnia 2027</title>
 <link rel="preload" as="image" href="para.jpg">
-<meta name="theme-color" content="#fbf9f5">
+<meta name="theme-color" content="#3d3c2d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
     --sans:'Jost', system-ui, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;background:#3d3c2d}
   body{
     background:var(--paper);
     color:var(--ink);
@@ -985,6 +985,7 @@
   // ====== TŁO: ZDJĘCIE ROZMYWA SIĘ I ROZJAŚNIA PRZY PRZEWIJANIU ======
   (function(){
     const bg = document.querySelector('.bg'), hero = document.querySelector('header');
+    const theme = document.querySelector('meta[name="theme-color"]');
     if (!bg || !hero) return;
     let ticking = false;
     function update(){
@@ -995,6 +996,10 @@
       bg.style.setProperty('--sharp', (1 - e).toFixed(3));
       bg.style.setProperty('--veil', (e * .8).toFixed(3));
       hero.style.setProperty('--shade', (1 - e).toFixed(3));
+      const c = [61, 60, 45].map((v, i) => Math.round(v + ([251, 249, 245][i] - v) * e));
+      const col = 'rgb(' + c.join(',') + ')';
+      if (theme) theme.setAttribute('content', col);
+      document.documentElement.style.backgroundColor = col;   // kolor pasków iPhone'a i „odbicia” przy przewijaniu
     }
     addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive: true });
     addEventListener('resize', update);
